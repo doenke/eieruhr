@@ -1,6 +1,6 @@
 # Eieruhr 🥚 – Plan
 
-Stand: 28.11.2026 – Entwurf zur Abstimmung, noch kein Code.
+Stand: 28.11.2026 – abgestimmt.
 
 ## 1. PWA oder APK?
 
@@ -115,12 +115,50 @@ Konstante, damit wir nach den ersten Frühstücken nachjustieren können.
 *Später denkbar:* Höhe über dem Meer (Siedepunkt), eigene Korrektur
 „meine Eier werden immer zu weich: +30 s“.
 
+## 4b. Steak-Timer
+
+Zweiter Reiter neben den Eiern: **🥚 Eier | 🥩 Steak**. Methode:
+in der Pfanne scharf anbraten, beide Seiten, dann im Ofen fertig garen.
+
+**Auswahl:**
+
+- **Dicke:** 2 · 3 · 4 · 5 cm. Standard: 3 cm.
+- **Garstufe:** Blutig (50 °C) · Medium rare (54 °C) · Medium (57 °C) ·
+  Medium well (62 °C) · Durch (68 °C), jeweils mit Kerntemperatur.
+- **Ofen:** 100 · 120 · 140 °C Ober-/Unterhitze. Standard: 120 °C.
+
+**Ablauf mit drei Phasen:**
+
+1. **Seite 1 anbraten:** 1:30 bis 2:30 je nach Dicke. Danach ein kurzes
+   Signal „Wenden!“, und **Seite 2 läuft sofort weiter**, ohne Tippen,
+   weil man gerade die Zange in der Hand hat.
+2. **Seite 2 anbraten:** gleiche Zeit. Danach Alarm „Ab in den Ofen!“
+   in Schleife, bis du auf **„Steak ist im Ofen“** tippst. Erst dann
+   startet die Ofenzeit, denn das Umlegen dauert unterschiedlich lange.
+3. **Ofen:** berechnete Zeit, danach Alarm „Steak raus!“ mit dem
+   Hinweis, 2–3 Minuten ruhen zu lassen.
+
+**Ofenzeit:** Vergleichswert 3 cm, Medium rare, 120 °C = 10 Minuten.
+Die Dicke geht mit Exponent 1,7 ein (Wärmeleitung, etwas gedämpft); Garstufe
+und Ofentemperatur gehen als `ln((T_ofen − 20) / (T_ofen − T_kern))` ein.
+Gerundet wird auf 30 s. Die App sagt deutlich: Das ist ein Richtwert, ein
+Fleischthermometer ist genauer. Die Kerntemperatur steht deshalb immer
+mit dabei.
+
+**Anleitung:** Steak 30 Minuten vorher aus dem Kühlschrank nehmen, Ofen
+vorheizen, trocken tupfen, Pfanne mit hitzefestem Öl sehr heiß werden lassen,
+beim Einlegen Start tippen, beim Signal wenden, danach ab in die ofenfeste Form
+und auf den Rost, zum Schluss ruhen lassen, salzen, pfeffern.
+
+Es läuft immer nur **ein** Timer gleichzeitig.
+
 ## 5. Dateien
 
 ```
 index.html            App (ein Bildschirm)
 app.js                Auswahl, Berechnung, Timer, Alarm
-eggs.js               Kochzeit-Berechnung (getrennt, gut testbar)
+eggs.js               Kochzeit-Berechnung Eier (getrennt, gut testbar)
+steak.js              Brat- und Ofenzeiten Steak
 style.css
 sw.js                 Service Worker, Netz zuerst, Cache-Name eieruhr-<VERSION>
 manifest.webmanifest
@@ -132,27 +170,25 @@ README.md             im bekannten Stil (Muster zollstock)
 CLAUDE.md, DEPLOYMENT.md, LICENSE (MIT)
 versions.json, scripts/version.mjs
 .github/workflows/deploy.yml   SFTP-Spiegelung wie bei games
-tests/eggs.test.mjs   Plausibilität der Zeiten (node --test)
+tests/*.test.mjs      Plausibilität der Zeiten (node --test)
 ```
 
 ## 6. Umsetzung in Etappen (je ein Commit auf `main`)
 
 1. Grundgerüst: README-Skelett, CLAUDE.md, LICENSE, .gitignore,
    versions.json, scripts/version.mjs.
-2. Kochzeit-Berechnung `eggs.js` + Tests.
+2. Berechnung `eggs.js` + `steak.js` + Tests.
 3. Oberfläche: Auswahl + Anleitung + Zeit-Anzeige.
-4. Timer: Endzeit, Wake Lock, Ton, Vibration, Benachrichtigung,
+4. Timer mit Phasen (Steak): Endzeit, Wake Lock, Ton, Vibration, Benachrichtigung,
    Wiederaufnahme nach Neuladen.
 5. PWA: Manifest, Icons, Service Worker, offline.
 6. Deploy-Workflow + DEPLOYMENT.md, .htaccess, robots.txt, kontakt.html.
 7. README fertig, Screenshots (per Playwright in Handygröße) unter `docs/`.
 
-## 7. Offene Fragen
+## 7. Entschieden
 
-1. Passen Name und Subdomain `eieruhr.kanonenwiese.de`?
-2. Sind die Startwerte (M, Kühlschrank: weich 5:00, wachsweich 6:30,
-   hart 9:30) so, wie du deine Eier kennst?
-3. Reichen drei Stufen, oder lieber fünf (sehr weich … sehr hart) bzw. ein
-   Schieberegler?
-4. Alarmton: einfacher erzeugter Piepton reicht, oder lieber etwas
-   Freundlicheres (Glocke)?
+- Name `eieruhr`, Adresse `eieruhr.kanonenwiese.de`.
+- Startwerte Eier (M, Kühlschrank): weich 5:00, wachsweich 6:30, hart 9:30.
+- Drei Stufen bei den Eiern.
+- Einfacher, erzeugter Alarmton.
+- Steak-Timer als zweiter Reiter (siehe 4b).

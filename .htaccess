@@ -1,0 +1,10 @@
+# Keep search engines out – also for JSON, manifest and icons.
+# IfModule avoids a server error if mod_headers is missing.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # Always revalidate pages, scripts and styles so no browser keeps an old
+  # version after a deploy. Images may stay in the cache.
+  <FilesMatch "\.(html|js|css|json|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
