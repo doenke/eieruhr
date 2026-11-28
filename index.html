@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Eieruhr</title>
+<meta name="description" content="Timer für Frühstückseier und Steaks – mit kurzer Anleitung.">
+<meta name="theme-color" content="#fff6e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1712" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-mode="eier">
+<header class="top">
+  <h1><img src="icons/icon.svg" alt="" width="28" height="28"> Eieruhr</h1>
+  <nav class="tabs" role="tablist" aria-label="Was kochst du?">
+    <button role="tab" data-mode="eier" aria-selected="true">🥚 Eier</button>
+    <button role="tab" data-mode="steak" aria-selected="false">🥩 Steak</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Eggs -->
+  <section class="setup" id="setup-eier" aria-label="Eier einstellen">
+    <div class="choice" id="egg-size" role="radiogroup" aria-labelledby="l-egg-size">
+      <h2 id="l-egg-size">Größe</h2>
+      <div class="options"></div>
+    </div>
+    <div class="choice" id="egg-doneness" role="radiogroup" aria-labelledby="l-egg-doneness">
+      <h2 id="l-egg-doneness">Wie hättest du sie gern?</h2>
+      <div class="options"></div>
+    </div>
+    <div class="row">
+      <div class="choice" id="egg-count-box">
+        <h2 id="l-egg-count">Wie viele?</h2>
+        <div class="stepper" role="group" aria-labelledby="l-egg-count">
+          <button type="button" id="egg-minus" aria-label="Ein Ei weniger">−</button>
+          <output id="egg-count" aria-live="polite">2</output>
+          <button type="button" id="egg-plus" aria-label="Ein Ei mehr">+</button>
+        </div>
+      </div>
+      <div class="choice" id="egg-start" role="radiogroup" aria-labelledby="l-egg-start">
+        <h2 id="l-egg-start">Eier kommen aus dem …</h2>
+        <div class="options"></div>
+      </div>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <span class="big" id="egg-time">6:30</span> <span class="unit">Minuten</span>
+      <p class="note" id="egg-note"></p>
+    </div>
+
+    <h2 class="steps-title">So geht’s</h2>
+    <ol class="steps" id="egg-steps"></ol>
+    <button class="start" id="egg-go" type="button">Eier sind drin – Start</button>
+  </section>
+
+  <!-- Steak -->
+  <section class="setup" id="setup-steak" aria-label="Steak einstellen" hidden>
+    <div class="choice" id="steak-thickness" role="radiogroup" aria-labelledby="l-steak-thickness">
+      <h2 id="l-steak-thickness">Dicke</h2>
+      <div class="options"></div>
+    </div>
+    <div class="choice" id="steak-doneness" role="radiogroup" aria-labelledby="l-steak-doneness">
+      <h2 id="l-steak-doneness">Garstufe</h2>
+      <div class="options wrap"></div>
+    </div>
+    <div class="choice" id="steak-oven" role="radiogroup" aria-labelledby="l-steak-oven">
+      <h2 id="l-steak-oven">Ofen (Ober-/Unterhitze)</h2>
+      <div class="options"></div>
+    </div>
+
+    <div class="result plan" aria-live="polite">
+      <ul class="phases" id="steak-plan"></ul>
+      <p class="note" id="steak-note"></p>
+    </div>
+
+    <h2 class="steps-title">So geht’s</h2>
+    <ol class="steps" id="steak-steps"></ol>
+    <button class="start" id="steak-go" type="button">Steak liegt in der Pfanne – Start</button>
+  </section>
+
+  <!-- Running timer -->
+  <section class="run" id="run" aria-label="Timer läuft" hidden>
+    <p class="run-title" id="run-title"></p>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="54"/>
+        <circle class="bar" id="ring-bar" cx="60" cy="60" r="54"/>
+      </svg>
+      <div class="ring-text">
+        <span class="phase" id="run-phase"></span>
+        <span class="clock" id="run-clock" role="timer">0:00</span>
+        <span class="at" id="run-at"></span>
+      </div>
+    </div>
+    <ul class="phases" id="run-phases"></ul>
+    <div class="run-buttons">
+      <button type="button" id="run-minus">−30 s</button>
+      <button type="button" id="run-plus">+30 s</button>
+    </div>
+    <p class="hint" id="run-hint"></p>
+    <button type="button" class="link" id="run-notify" hidden>Benachrichtigung erlauben</button>
+    <button type="button" class="cancel" id="run-cancel">Abbrechen</button>
+  </section>
+</main>
+
+<div class="alarm" id="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarm-title" hidden>
+  <div class="alarm-inner">
+    <p class="alarm-emoji" id="alarm-emoji">🥚</p>
+    <h2 id="alarm-title">Eier raus!</h2>
+    <p id="alarm-text"></p>
+    <button type="button" id="alarm-ok">Aus</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<footer>
+  <a href="kontakt.html">Kontakt &amp; Datenschutz</a> · <span id="version">Stand: –</span>
+</footer>
+</body>
+</html>
