@@ -15,7 +15,6 @@ Daten auf dem Server. Plan und Entscheidungen: `PLAN.md`.
 - `sw.js` – Service Worker, Netz zuerst, still aktualisierend.
 - `scripts/make-icons.mjs` – erzeugt PNG-Icons aus `icons/icon.svg` (Playwright).
 - `scripts/version.mjs` – Version x.yy.zzz.
-- `scripts/set-sftp-secrets.sh` – setzt die Deploy-Secrets per `gh` (läuft beim Nutzer, nicht in der CI).
 
 ## Regeln
 

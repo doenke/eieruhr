@@ -5,31 +5,7 @@ auf den Webspace: neue und geänderte Dateien werden hochgeladen, entfernte auf
 dem Server gelöscht. Gearbeitet wird mit `lftp` direkt im Runner – keine
 Action aus dem Marketplace, der man Zugangsdaten anvertrauen müsste.
 
-## Secrets anlegen – mit Skript
-
-Am schnellsten geht es auf deinem Rechner mit der GitHub-CLI
-([gh](https://cli.github.com), einmal `gh auth login`) und dem OpenSSH-Client:
-
-```bash
-scripts/set-sftp-secrets.sh            # im Repo-Ordner, Ziel = <Basis>/<Repo-Name>
-scripts/set-sftp-secrets.sh --dry-run  # nur zeigen, was gesetzt würde
-scripts/set-sftp-secrets.sh --repo doenke/andere-app --dir /www/andere
-```
-
-Das Skript fragt Host, Port, Benutzer, Schlüsseldatei und Basisverzeichnis
-beim ersten Mal ab und merkt sie sich in `~/.config/sftp-deploy.env` –
-außerhalb jedes Repos, ohne Passwort und ohne den Schlüssel selbst, nur mit
-dem Pfad dazu. Bei der nächsten App fragt es nur noch nach dem Zielordner.
-Dann holt es die Hostschlüssel per `ssh-keyscan`, zeigt die Fingerabdrücke
-zum Abgleich mit den Angaben des Hosters, setzt alle Secrets (Werte gehen
-über die Standardeingabe an `gh`, nicht über die Kommandozeile) und startet
-auf Wunsch gleich den ersten Lauf als Trockenlauf.
-
-Das Skript lässt sich in jedes Repo mit demselben Deploy-Workflow kopieren.
-Unter Windows läuft es in Git Bash; liefert das dortige `ssh-keyscan` keine
-Schlüssel (siehe unten), bricht es mit einem Hinweis ab.
-
-## Secrets anlegen – von Hand
+## Secrets anlegen
 
 Repository → Settings → Secrets and variables → Actions:
 
