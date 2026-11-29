@@ -23,7 +23,7 @@ Handgriffen selbst hin (siehe [Loslegen](#loslegen)).
 
 | Eier | Steak | Timer läuft | Alarm |
 | --- | --- | --- | --- |
-| ![Auswahl für Eier: Größe M, wachsweich, zwei Eier aus dem Kühlschrank, 6:30 Minuten](docs/eier.png) | ![Auswahl für Steak: 3 cm, medium rare, Ofen 120 °C, mit Brat- und Ofenzeiten](docs/steak.png) | ![Laufender Steak-Timer mit Ring, Seite 2 von drei Phasen](docs/lauf.png) | ![Bildschirmfüllender Alarm „Ab in den Ofen!“](docs/alarm.png) |
+| ![Auswahl für Eier: Größe M, wachsweich, zwei Eier aus dem Vorrat, 5:10 Minuten](docs/eier.png) | ![Auswahl für Steak: 3 cm, medium rare, Ofen 120 °C, mit Brat- und Ofenzeiten](docs/steak.png) | ![Laufender Steak-Timer mit Ring, Seite 2 von drei Phasen](docs/lauf.png) | ![Bildschirmfüllender Alarm „Ab in den Ofen!“](docs/alarm.png) |
 
 ## Was Eieruhr für dich macht
 

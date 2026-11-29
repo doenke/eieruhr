@@ -54,8 +54,8 @@ Ein Bildschirm, drei Schritte von oben nach unten:
 - **Wie hättest du sie gern?** Weich (flüssiges Eigelb) · Wachsweich
   (cremiges Eigelb) · Hart. Mit kleinem Bild des aufgeschnittenen Eis.
 - **Wie viele?** 1–10 per Plus/Minus. Standard: 2.
-- **Woher kommen die Eier?** Kühlschrank · Zimmertemperatur. Standard:
-  Kühlschrank.
+- **Woher kommen die Eier?** Kühlschrank · Vorrat (Zimmertemperatur). Standard:
+  Vorrat.
 
 Die berechnete Zeit steht groß darunter und ändert sich sofort mit
 („6:30 Minuten“). Die letzte Auswahl wird gemerkt (`eieruhr:`-Präfix).

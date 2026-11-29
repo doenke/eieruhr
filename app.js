@@ -10,7 +10,7 @@ const $ = (id) => document.getElementById(id);
 
 const defaults = {
   mode: 'eier',
-  egg: { size: 'M', doneness: 'wachsweich', count: 2, start: 'kuehlschrank' },
+  egg: { size: 'M', doneness: 'wachsweich', count: 2, start: 'zimmer' },
   steak: { thickness: 3, doneness: 'medium_rare', oven: 120 },
 };
 
